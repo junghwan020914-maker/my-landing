@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import content from './content.js'
 import Waitlist from './components/Waitlist.jsx'
 import './App.css'
@@ -13,6 +14,18 @@ function SectionHeading({ eyebrow, title, description, centered = true }) {
 }
 
 function App() {
+  const [theme, setTheme] = useState(() =>
+    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+  )
+
+  useEffect(() => {
+    document.documentElement.style.colorScheme = theme
+  }, [theme])
+
+  function toggleTheme() {
+    setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'))
+  }
+
   return (
     <>
       <header className="site-header">
@@ -26,6 +39,19 @@ function App() {
               <a key={link.href} href={link.href}>{link.label}</a>
             ))}
           </nav>
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'light' ? content.theme.switchToDark : content.theme.switchToLight}
+          >
+            <span className="theme-toggle-icon" aria-hidden="true">
+              {theme === 'light' ? '☾' : '☀'}
+            </span>
+            <span>
+              {theme === 'light' ? content.theme.switchToDark : content.theme.switchToLight}
+            </span>
+          </button>
         </div>
       </header>
 

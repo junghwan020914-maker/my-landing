@@ -1,30 +1,31 @@
 :root {
-  --primary: #2563eb;
-  --primary-dark: #1747b8;
-  --primary-soft: #eaf1ff;
-  --ink: #17233c;
-  --muted: #66748c;
-  --surface: #ffffff;
-  --surface-soft: #f7f9fd;
-  --border: #e5eaf2;
-  --accent: #ffbf69;
-  --danger: #bd3948;
-  --danger-soft: rgba(189, 57, 72, 0.15);
-  --success: #16835d;
-  --art-sky: #dceaff;
-  --art-hill-back: #b7d4cb;
-  --art-hill-front: #78b49c;
+  color-scheme: light;
+  --primary: light-dark(#2563eb, #2e64c7);
+  --primary-dark: light-dark(#1747b8, #173b78);
+  --primary-soft: light-dark(#eaf1ff, #243651);
+  --ink: light-dark(#17233c, #edf3ff);
+  --muted: light-dark(#66748c, #a5b2c8);
+  --surface: light-dark(#ffffff, #111b2d);
+  --surface-soft: light-dark(#f7f9fd, #17243a);
+  --border: light-dark(#e5eaf2, #2c3c56);
+  --accent: light-dark(#ffbf69, #ffd28b);
+  --danger: light-dark(#bd3948, #ff8792);
+  --danger-soft: light-dark(rgba(189, 57, 72, 0.15), rgba(255, 135, 146, 0.18));
+  --success: light-dark(#16835d, #65d8a4);
+  --art-sky: light-dark(#dceaff, #24354e);
+  --art-hill-back: light-dark(#b7d4cb, #496b64);
+  --art-hill-front: light-dark(#78b49c, #32745e);
   --white: #ffffff;
-  --shadow: 0 24px 70px rgba(32, 63, 117, 0.14);
-  --header-shadow: 0 4px 24px rgba(24, 45, 80, 0.06);
-  --button-shadow: 0 12px 24px rgba(37, 99, 235, 0.23);
-  --button-shadow-hover: 0 15px 28px rgba(37, 99, 235, 0.3);
-  --route-point-shadow: 0 4px 12px rgba(23, 71, 184, 0.2);
-  --card-shadow: 0 12px 30px rgba(29, 55, 96, 0.14);
-  --step-shadow: 0 10px 28px rgba(31, 63, 113, 0.08);
-  --closing-button-shadow: 0 12px 26px rgba(17, 49, 124, 0.24);
-  --closing-ring: rgba(255, 255, 255, 0.17);
-  --closing-ring-inner: rgba(255, 255, 255, 0.13);
+  --shadow: 0 24px 70px light-dark(rgba(32, 63, 117, 0.14), rgba(0, 0, 0, 0.32));
+  --header-shadow: 0 4px 24px light-dark(rgba(24, 45, 80, 0.06), rgba(0, 0, 0, 0.28));
+  --button-shadow: 0 12px 24px light-dark(rgba(37, 99, 235, 0.23), rgba(0, 0, 0, 0.3));
+  --button-shadow-hover: 0 15px 28px light-dark(rgba(37, 99, 235, 0.3), rgba(0, 0, 0, 0.4));
+  --route-point-shadow: 0 4px 12px light-dark(rgba(23, 71, 184, 0.2), rgba(0, 0, 0, 0.3));
+  --card-shadow: 0 12px 30px light-dark(rgba(29, 55, 96, 0.14), rgba(0, 0, 0, 0.3));
+  --step-shadow: 0 10px 28px light-dark(rgba(31, 63, 113, 0.08), rgba(0, 0, 0, 0.28));
+  --closing-button-shadow: 0 12px 26px light-dark(rgba(17, 49, 124, 0.24), rgba(0, 0, 0, 0.32));
+  --closing-ring: light-dark(rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.2));
+  --closing-ring-inner: light-dark(rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.15));
 }
 
 .page-width {
@@ -91,6 +92,42 @@
 .header-inner nav a:hover,
 .header-inner nav a:focus-visible {
   color: var(--primary);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  min-height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--surface-soft);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-toggle-icon {
+  color: var(--primary);
+  font-size: 16px;
+  line-height: 1;
 }
 
 main {
@@ -379,7 +416,7 @@ main {
   gap: 8px;
   padding: 10px 14px;
   border-radius: 100px;
-  color: var(--primary-dark);
+  color: var(--primary);
   font-size: 12px;
   font-weight: 750;
 }
@@ -885,12 +922,27 @@ main {
   }
 
   .header-inner {
+    position: relative;
     min-height: 88px;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
     gap: 8px;
     padding-block: 9px;
+  }
+
+  .theme-toggle {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    min-height: 32px;
+    gap: 5px;
+    padding-inline: 8px;
+    font-size: 10px;
+  }
+
+  .theme-toggle-icon {
+    font-size: 14px;
   }
 
   .brand {

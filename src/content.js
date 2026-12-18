@@ -1,5 +1,9 @@
 const content = {
   brand: '여행가자',
+  theme: {
+    switchToDark: '다크 모드로 전환',
+    switchToLight: '라이트 모드로 전환',
+  },
   navigation: {
     label: '주요 섹션',
     links: [
